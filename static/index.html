@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master Basic Prompting Techniques – Email Classification</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-badge">Prompt Engineering Maquette</div>
+      <h1>Master Basic Prompting Techniques</h1>
+      <p class="subtitle">
+        Interactive Zero-Shot vs. Few-Shot Email Classification Lab
+        (<span class="tag tag-work">Work</span>
+        <span class="tag tag-personal">Personal</span>
+        <span class="tag tag-spam">Spam</span>)
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="card controls-card">
+        <div class="section-header">
+          <h2>1. Input &amp; Scenarios</h2>
+          <div class="mode-switch">
+            <label for="executionMode">Engine</label>
+            <select id="executionMode">
+              <option value="mock" selected>Mock Engine (Instant)</option>
+              <option value="llm">Live LLM (OpenAI / Ollama)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="llmConfig" class="llm-config hidden">
+          <div class="field-group">
+            <label for="baseUrl">Base URL</label>
+            <input id="baseUrl" type="text" value="http://localhost:11434/v1" />
+          </div>
+          <div class="field-group">
+            <label for="modelName">Model</label>
+            <input id="modelName" type="text" value="llama3.2" />
+          </div>
+          <div class="field-group">
+            <label for="apiKey">API Key</label>
+            <input id="apiKey" type="password" value="ollama" />
+          </div>
+        </div>
+
+        <div class="preset-bar" id="presetBar"></div>
+
+        <div class="field-group">
+          <label for="emailInput">Target Email Content</label>
+          <textarea
+            id="emailInput"
+            rows="3"
+            placeholder="Enter an email snippet to classify..."
+          ></textarea>
+        </div>
+
+        <div class="expected-banner hidden" id="expectedBanner">
+          <span>Expected Output:</span>
+          <strong id="expectedValue"></strong>
+        </div>
+
+        <div class="actions-row">
+          <button class="btn btn-secondary" id="btnZeroShot">Run Zero-Shot</button>
+          <button class="btn btn-secondary" id="btnFewShot">Run Few-Shot</button>
+          <button class="btn btn-primary" id="btnCompare">Compare Both</button>
+        </div>
+      </section>
+
+      <section class="card examples-card">
+        <div class="section-header">
+          <h2>2. Few-Shot Examples</h2>
+          <div class="examples-actions">
+            <button class="btn btn-ghost" id="btnResetExamples">Reset Defaults</button>
+            <button class="btn btn-ghost" id="btnAddExample">+ Add Example</button>
+          </div>
+        </div>
+        <p class="helper-text">
+          Short, relevant, and diverse examples teach the model context and expected format.
+        </p>
+        <div id="examplesList" class="examples-list"></div>
+      </section>
+
+      <section class="results-grid">
+        <article class="card result-card" id="zeroShotCard">
+          <div class="section-header">
+            <div>
+              <span class="pill pill-zero">Technique 1</span>
+              <h3>Zero-Shot Prompt</h3>
+            </div>
+            <div class="result-badge-wrap">
+              <span class="result-badge neutral" id="zeroShotCategory">—</span>
+            </div>
+          </div>
+          <div class="meta-row" id="zeroShotMeta">Ready to run</div>
+          <div class="prompt-box-header">
+            <span>Constructed Prompt</span>
+            <button class="btn-copy" data-target="zeroShotPrompt">Copy</button>
+          </div>
+          <pre class="prompt-preview" id="zeroShotPrompt"></pre>
+        </article>
+
+        <article class="card result-card" id="fewShotCard">
+          <div class="section-header">
+            <div>
+              <span class="pill pill-few">Technique 2</span>
+              <h3>Few-Shot Prompt</h3>
+            </div>
+            <div class="result-badge-wrap">
+              <span class="result-badge neutral" id="fewShotCategory">—</span>
+            </div>
+          </div>
+          <div class="meta-row" id="fewShotMeta">Ready to run</div>
+          <div class="prompt-box-header">
+            <span>Constructed Prompt</span>
+            <button class="btn-copy" data-target="fewShotPrompt">Copy</button>
+          </div>
+          <pre class="prompt-preview" id="fewShotPrompt"></pre>
+        </article>
+      </section>
+
+      <section class="card takeaways-card">
+        <h2>Conclusion: Why It Works &amp; Key Observations</h2>
+        <div class="takeaways-grid">
+          <div class="takeaway-block">
+            <h3>Zero-Shot</h3>
+            <p>
+              Simple, flexible, and useful when no labeled examples are available. Relies on the model's general knowledge.
+            </p>
+            <div class="observation-note">
+              <strong>Observation:</strong> Zero-shot may struggle with edge cases (e.g., ambiguous wording).
+            </div>
+          </div>
+          <div class="takeaway-block">
+            <h3>Few-Shot</h3>
+            <p>
+              Gives structure + examples to help the model infer task logic. Better for specific labels or domains.
+            </p>
+            <div class="observation-note">
+              <strong>Observation:</strong> Few-shot helps the model learn context + expected format. Examples should be short, relevant, and diverse.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
